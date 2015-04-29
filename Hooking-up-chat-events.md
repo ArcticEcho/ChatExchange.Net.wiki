@@ -1,6 +1,7 @@
 What follows is a list of (currently) subscribe-able event types, each with a small code example of how to "connect" a listener (`Delegate`) to said event type.
 
 ## InternalException (-1)
+An exception has been raised from within the library.
 
 ```C#
 myRoom.EventManager.ConnectListener(EventType.InternalException, new Action<Exception>(ex =>
@@ -9,7 +10,18 @@ myRoom.EventManager.ConnectListener(EventType.InternalException, new Action<Exce
 }));
 ```
 
+## DataReceived (0)
+Meaningful (unparsed) data has been received via the WebSocket (as JSON).
+
+```C#
+myRoom.EventManager.ConnectListener(EventType.DataReceived , new Action<string>(jsonData =>
+{
+    // Do stuff.
+}));
+```
+
 ## MessagePosted (1)
+A new message has been posted.
 
 ```C#
 myRoom.EventManager.ConnectListener(EventType.MessagePosted, new Action<Message>(newMessage =>
@@ -19,6 +31,7 @@ myRoom.EventManager.ConnectListener(EventType.MessagePosted, new Action<Message>
 ```
 
 ## MessageEdited (2)
+A message has been edited.
 
 ```C#
 myRoom.EventManager.ConnectListener(EventType.MessageEdited, new Action<Message, Message>((oldMessage, newMessage) =>
@@ -28,6 +41,7 @@ myRoom.EventManager.ConnectListener(EventType.MessageEdited, new Action<Message,
 ```
 
 ## UserEntered (3)
+A user has entered the room.
 
 ```C#
 myRoom.EventManager.ConnectListener(EventType.UserEntered, new Action<User>(user =>
@@ -37,6 +51,7 @@ myRoom.EventManager.ConnectListener(EventType.UserEntered, new Action<User>(user
 ```
 
 ## UserLeft (4)
+A user has left the room.
 
 ```C#
 myRoom.EventManager.ConnectListener(EventType.UserLeft, new Action<User>(user =>
@@ -46,6 +61,7 @@ myRoom.EventManager.ConnectListener(EventType.UserLeft, new Action<User>(user =>
 ```
 
 ## MessageStarToggled (6)
+Someone has (un)starred a message.
 
 ```C#
 myRoom.EventManager.ConnectListener(EventType.MessageStarToggled, new Action<Message, User, int, int>((message, user, starCount, pinCount) =>
@@ -55,6 +71,7 @@ myRoom.EventManager.ConnectListener(EventType.MessageStarToggled, new Action<Mes
 ```
 
 ## UserMentioned (8)
+You have been mentioned (@Username) in a message.
 
 ```C#
 myRoom.EventManager.ConnectListener(EventType.MessageStarToggled, new Action<Message>(message =>
