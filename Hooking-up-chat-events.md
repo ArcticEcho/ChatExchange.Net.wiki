@@ -34,7 +34,7 @@ myRoom.EventManager.ConnectListener(EventType.MessagePosted, new Action<Message>
 A message has been edited.
 
 ```C#
-myRoom.EventManager.ConnectListener(EventType.MessageEdited, new Action<Message, Message>((oldMessage, newMessage) =>
+myRoom.EventManager.ConnectListener(EventType.MessageEdited, new Action<Message>(newMessage =>
 {
     // Do stuff.
 }));
@@ -75,6 +75,16 @@ You have been mentioned (@Username) in a message.
 
 ```C#
 myRoom.EventManager.ConnectListener(EventType.MessageStarToggled, new Action<Message>(message =>
+{
+    // Do stuff.
+}));
+```
+
+## UserMentioned (18)
+A message has been posted in reply to another message.
+
+```C#
+myRoom.EventManager.ConnectListener(EventType.MessageStarToggled, new Action<Message, Message>((parentMessage, reply) =>
 {
     // Do stuff.
 }));
