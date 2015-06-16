@@ -1,4 +1,4 @@
-What follows is a list of (currently) subscribe-able event types, each with a small code example of how to "connect" a listener (`Delegate`) to said event type.
+What follows is a list of (currently) subscribable event types, each with a small code example of how to "connect" a listener (`Delegate`) to said event type.
 
 ## InternalException (-1)
 An exception has been raised from within the library.
@@ -34,7 +34,7 @@ myRoom.EventManager.ConnectListener(EventType.MessagePosted, new Action<Message>
 A message has been edited.
 
 ```C#
-myRoom.EventManager.ConnectListener(EventType.MessageEdited, new Action<Message>(newMessage =>
+myRoom.EventManager.ConnectListener(EventType.MessageEdited, new Action<Message>(editedMessage =>
 {
     // Do stuff.
 }));
@@ -71,10 +71,20 @@ myRoom.EventManager.ConnectListener(EventType.MessageStarToggled, new Action<Mes
 ```
 
 ## UserMentioned (8)
-You have been mentioned (@Username) in a message.
+You have been mentioned ("@Username") in a message.
 
 ```C#
 myRoom.EventManager.ConnectListener(EventType.MessageStarToggled, new Action<Message>(message =>
+{
+    // Do stuff.
+}));
+```
+
+## UserAccessLevelChanged (15)
+A user's room access level has been changed (e.g., occurs when a user has been granted owner privileges).
+
+```C#
+myRoom.EventManager.ConnectListener(EventType.UserAccessLevelChanged , new Action<User, User, UserRoomAccess>((granter, targetUser, newAccessLevel)=>
 {
     // Do stuff.
 }));
