@@ -74,7 +74,7 @@ myRoom.EventManager.ConnectListener(EventType.MessageStarToggled, new Action<Mes
 You have been mentioned ("@Username") in a message.
 
 ```C#
-myRoom.EventManager.ConnectListener(EventType.MessageStarToggled, new Action<Message>(message =>
+myRoom.EventManager.ConnectListener(EventType.UserMentioned, new Action<Message>(message =>
 {
     // Do stuff.
 }));
@@ -90,11 +90,11 @@ myRoom.EventManager.ConnectListener(EventType.UserAccessLevelChanged , new Actio
 }));
 ```
 
-## UserMentioned (18)
+## MessageReply (18)
 A message has been posted in reply to another message.
 
 ```C#
-myRoom.EventManager.ConnectListener(EventType.MessageStarToggled, new Action<Message, Message>((parentMessage, reply) =>
+myRoom.EventManager.ConnectListener(EventType.MessageReply, new Action<Message, Message>((parentMessage, reply) =>
 {
     // Do stuff.
 }));
