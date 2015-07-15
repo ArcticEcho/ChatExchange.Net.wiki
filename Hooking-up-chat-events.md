@@ -1,4 +1,4 @@
-What follows is a list of (currently 10) subscribable event types, each with a small code example of how to "connect" a listener (`Delegate`) to said event type.
+What follows is a list of (currently 11) subscribable event types, each with a small code example of how to "connect" a listener (`Delegate`) to said event type.
 
 ## InternalException (-1)
 An exception has been raised from within the library.
