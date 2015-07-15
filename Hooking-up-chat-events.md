@@ -80,6 +80,16 @@ myRoom.EventManager.ConnectListener(EventType.UserMentioned, new Action<Message>
 }));
 ```
 
+## MessageDeleted (10)
+Someone has deleted a message.
+
+```C#
+myRoom.EventManager.ConnectListener(EventType.MessageDeleted, new Action<User, int>((deletedBy, messageID) =>
+{
+    // Do stuff.
+}));
+```
+
 ## UserAccessLevelChanged (15)
 A user's room access level has been changed (e.g., occurs when a user has been granted owner privileges).
 
