@@ -64,7 +64,7 @@ myRoom.EventManager.ConnectListener(EventType.UserLeft, new Action<User>(user =>
 Someone has (un)starred a message.
 
 ```C#
-myRoom.EventManager.ConnectListener(EventType.MessageStarToggled, new Action<Message, User, int, int>((message, user, starCount, pinCount) =>
+myRoom.EventManager.ConnectListener(EventType.MessageStarToggled, new Action<Message, int, int>((message, starCount, pinCount) =>
 {
     // Do stuff.
 }));
