@@ -94,7 +94,7 @@ myRoom.EventManager.ConnectListener(EventType.MessageDeleted, new Action<User, i
 A user's room access level has been changed (e.g., occurs when a user has been granted owner privileges).
 
 ```C#
-myRoom.EventManager.ConnectListener(EventType.UserAccessLevelChanged , new Action<User, User, UserRoomAccess>((granter, targetUser, newAccessLevel)=>
+myRoom.EventManager.ConnectListener(EventType.UserAccessLevelChanged , new Action<User, User, UserRoomAccess>((granter, targetUser, newAccessLevel) =>
 {
     // Do stuff.
 }));
