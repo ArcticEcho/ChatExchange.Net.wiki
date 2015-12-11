@@ -1,4 +1,4 @@
-What follows is a list of (currently 11) subscribable event types, each with a small code example of how to "connect" a listener (`Delegate`) to said event type.
+What follows is a list of (currently 13) subscribable event types, each with a small code example of how to "connect" a listener (`Delegate`) to said event type.
 
 ## InternalException (-1)
 An exception has been raised from within the library.
@@ -105,6 +105,26 @@ A message has been posted in reply to another message.
 
 ```C#
 myRoom.EventManager.ConnectListener(EventType.MessageReply, new Action<Message, Message>((parentMessage, reply) =>
+{
+    // Do stuff.
+}));
+```
+
+## MessageMovedOut (19)
+A room owner or moderator has moved a message out of the room.
+
+```C#
+myRoom.EventManager.ConnectListener(EventType.MessageMovedOut, new Action<Message>(movedMessage =>
+{
+    // Do stuff.
+}));
+```
+
+## MessageMovedIn (20)
+A room owner or moderator has moved a message into the room.
+
+```C#
+myRoom.EventManager.ConnectListener(EventType.MessageMovedIn, new Action<Message>(movedMessage =>
 {
     // Do stuff.
 }));
