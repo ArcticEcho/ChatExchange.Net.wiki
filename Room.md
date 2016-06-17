@@ -118,7 +118,7 @@ Edits a message's text.
 
  - Returns: `bool`, `true` if the deletion was successful, otherwise `false`.
 
- - Parameters: `Message`, the message to delete. **Or**; `int`, the ID of the message to delete.
+ - Parameters: `Message`, the message to delete. **Or**; `int`, the ID of the message.
 
 Deletes a message.
 
@@ -126,7 +126,7 @@ Deletes a message.
 
  - Returns: `bool`, `true` if toggling the message's star was successful, otherwise `false`.
 
- - Parameters: `Message`, the message to star/unstar. **Or**; `int`, the ID of the message to star/unstar.
+ - Parameters: `Message`, the message to star/unstar. **Or**; `int`, the ID of the message.
 
 Stars or unstars a message.
 
@@ -134,7 +134,7 @@ Stars or unstars a message.
 
  - Returns: `bool`, `true` if clearing the message's stars was successful, otherwise `false`.
 
- - Parameters: `Message`, the message to clear stars from. **Or**; `int`, the ID of the message to clear stars from.
+ - Parameters: `Message`, the message to clear stars from. **Or**; `int`, the ID of the message.
 
 Removes all stars from a message.
 
@@ -142,7 +142,7 @@ Removes all stars from a message.
 
  - Returns: `bool`, `true` if toggling the message's pin was successful, otherwise `false`.
 
- - Parameters: `Message`, the message to pin/unpin. **Or**; `int`, the ID of the message to pin/unpin.
+ - Parameters: `Message`, the message to pin/unpin. **Or**; `int`, the ID of the message.
 
 Pins a message to the top of the room's starboard for 14 days (unless manually unpinned).
 
@@ -150,7 +150,7 @@ Pins a message to the top of the room's starboard for 14 days (unless manually u
 
  - Returns: `bool`, `true` if kicking the user was successful, otherwise `false`.
 
- - Parameters: `User`, the user to kick. **Or**; `int`, the ID of the user to kick.
+ - Parameters: `User`, the user to kick. **Or**; `int`, the ID of the user.
 
 Kicks a user out of the room for a certain period of time (the period increases with each successive kick). A moderator will be informed after kicking a user three times.
 
