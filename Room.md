@@ -1,34 +1,52 @@
 # Properties
 
-### `bool` StripMention
+### StripMention
 
-If true, removes mentions/pings ("@Username") and the message reply prefixes (":012345") from all messages. Default: `false`.
+ - Type: `bool`.
+ - Default: `false`.
 
-### `bool` InitialisePrimaryContentOnly
+If true, removes mentions and pings ("@Username") and the message reply prefixes (":012345") from all messages.
 
-If true, all Message instances will *not* initialise (and update) their `StarCount` and `PinCount` properties. Setting to this property to `true` can help increase performance. Default: `false`.
+### InitialisePrimaryContentOnly
 
-### `HashSet<User>` PingableUsers
+ - Type: `bool`.
+ - Default: `false`.
+
+If true, all Message instances will *not* initialise (and update) their `StarCount` and `PinCount` properties. Setting this property to `true` can help increase the responsiveness of the library.
+
+### PingableUsers
+
+ - Type: `HashSet<User>`.
 
 Returns a list of all users that are currently able to receive "ping"s.
 
-### `HashSet<User>` CurrentUsers
+### CurrentUsers
+
+ -Type: `HashSet<User>`.
 
 Returns a list of users who are currently in the room.
 
-### `HashSet<User>` RoomOwners
+### RoomOwners
+
+ - Type: `HashSet<User>`.
 
 Returns a list of the room's current owners.
 
-### `User` Me
+### Me
+
+ - Type: `User`.
 
 Returns the current user.
 
-### `RoomMetaInfo` Meta
+### Meta
+
+ - Type: `RoomMetaInfo`.
 
 Returns an object (`RoomMetaInfo`) containing meta data regarding the room (ID, Name, etc.).
 
 ### `EventManager` EventManager
+
+ - Type: `EventManager`.
 
 Returns the `EventManager` instance responsible for handling incoming chat events for the room.
 
